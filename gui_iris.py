@@ -1,4 +1,3 @@
-
 import os
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -16,6 +15,13 @@ class IrisGUI:
 
     SPECIES_NAMES = ["Setosa", "Versicolor", "Virginica"]
 
+    # A different color for each species
+    SPECIES_COLORS = {
+        "Setosa": "#C2255C",
+        "Versicolor": "#513A91",
+        "Virginica": "#2B8A3E",
+    }
+
     MODEL_FILE = os.path.join(
         os.path.dirname(__file__), "iris_knn_model.pkl"
     )
@@ -30,6 +36,7 @@ class IrisGUI:
         self.entries = {}
         self.result = tk.StringVar(value="Result will appear here")
 
+        self.set_style()
         self.create_widgets()
         self.load_model()
 
@@ -88,14 +95,14 @@ class IrisGUI:
         clear_button.grid(row=5, column=1, pady=15)
 
         # Show the prediction
-        result_label = tk.Label(
+        self.result_label = tk.Label(
             frame,
             textvariable=self.result,
-            font=("Times", 18, "bold"),
+            font=("Times", 14),
             bg="#F3F0FF",
             fg="#513A91"
         )
-        result_label.grid(row=6, column=0, columnspan=2)
+        self.result_label.grid(row=6, column=0, columnspan=2)
 
     def get_values(self):
         # Check the input values
@@ -153,13 +160,28 @@ class IrisGUI:
 
         species = self.SPECIES_NAMES[prediction[0]]
         self.result.set(f"Predicted species: {species}")
+        self.result_label.config(fg=self.SPECIES_COLORS[species])
 
     def clear_fields(self):
         # Clear the input fields
         for entry in self.entries.values():
             entry.delete(0, tk.END)
 
-        self.result.set("Result will appear here!")
+        self.result.set("Result will appear here")
+        self.result_label.config(fg="#513A91")
+
+    def set_style(self):
+        # Make the buttons purple
+        style = ttk.Style()
+        style.theme_use("clam")
+        style.configure(
+            "TButton",
+            background="#CFC2F5",
+            foreground="#34304A",
+            font=("Times", 12, "bold"),
+            padding=6
+        )
+        style.map("TButton", background=[("active", "#B9A7F0")])
 
 
 if __name__ == "__main__":
