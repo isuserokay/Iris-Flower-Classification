@@ -62,7 +62,5 @@ class IrisApplication:
 
 if __name__ == "__main__":
     app = IrisApplication()
-    # لتشغيل الاستكشاف والتدريب قبل فتح الواجهة، أزيلي التعليق عن السطرين التاليين:
-    # app.explore_data()
-    # app.train_and_save_model()
+
     app.launch_gui()
